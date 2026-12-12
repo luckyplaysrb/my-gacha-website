@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card Gacha — Your Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span><span>YOUR<span class="brand-muted">GACHA</span></span></a>
+    <nav><button class="nav-link active" data-tab="summon">Summon</button><button class="nav-link" data-tab="collection">Collection</button></nav>
+    <div class="account-area">
+      <span class="coin-pill">✦ <b id="coin-count">500</b></span>
+      <button id="login-btn" class="discord-btn">◉ <span>Connect Discord</span></button>
+      <button id="logout-btn" class="logout-btn hidden">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL CARD UNIVERSE</p>
+        <h1>Collect your<br><span>next favourite.</span></h1>
+        <p class="hero-sub">Open packs, discover rare drops and build a collection that belongs to you.</p>
+        <div class="hero-stats">
+          <div><strong id="owned-count">0</strong><small>CARDS OWNED</small></div>
+          <div><strong id="total-count">9</strong><small>IN THE SET</small></div>
+          <div><strong id="progress-value">0%</strong><small>COMPLETION</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="floating-card card-back"><span>✦</span><small>YOUR GACHA</small></div>
+        <div class="floating-card card-front"><img src="assets/Sfd9.png" alt="Featured card artwork"><div class="shine"></div><b>DAY 9</b><small>COLLECTIBLE</small></div>
+        <div class="spark spark-one">✧</div><div class="spark spark-two">✦</div>
+      </div>
+    </section>
+
+    <section id="summon-panel" class="panel">
+      <div class="section-heading"><div><p class="eyebrow">THE SUMMONING GATE</p><h2>Choose your pack</h2></div><span class="subtle">New discoveries await.</span></div>
+      <div class="pack-grid">
+        <article class="pack-card">
+          <div class="pack-visual standard-visual"><div class="pack-glyph">✦</div><span>STANDARD</span></div>
+          <div class="pack-info"><div><h3>Daily Drop</h3><p>One random card from the set.</p></div><strong>100 <i>✦</i></strong></div>
+          <button class="summon-btn" data-pulls="1">Open 1 pack <span>↗</span></button>
+        </article>
+        <article class="pack-card featured-pack">
+          <div class="popular-tag">BEST VALUE</div>
+          <div class="pack-visual premium-visual"><div class="pack-glyph">✧</div><span>PREMIUM</span></div>
+          <div class="pack-info"><div><h3>Lucky Bundle</h3><p>Five cards. More chances to collect.</p></div><strong>450 <i>✦</i></strong></div>
+          <button class="summon-btn premium-button" data-pulls="5">Open 5 packs <span>↗</span></button>
+        </article>
+      </div>
+      <p class="fine-print">Duplicate cards are allowed. This starter version uses a sample coin balance and saves on this device until Discord + database settings are connected.</p>
+    </section>
+
+    <section id="collection-panel" class="panel hidden">
+      <div class="section-heading"><div><p class="eyebrow">YOUR PERSONAL ARCHIVE</p><h2>Card collection</h2></div><span class="subtle" id="collection-summary">0 / 9 discovered</span></div>
+      <div class="filters"><input id="search-input" type="search" placeholder="Search cards..."><select id="rarity-filter"><option value="all">All rarities</option><option>Common</option><option>Rare</option><option>Epic</option><option>Legendary</option></select><select id="sort-filter"><option value="number">Card number</option><option value="rarity">Rarity</option><option value="name">Name</option></select></div>
+      <div id="card-grid" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer><span>✦ YOUR GACHA</span><span>Made for your collection.</span></footer>
+
+  <div id="result-modal" class="modal hidden"><div class="modal-backdrop"></div><div class="modal-box"><button class="close-modal" aria-label="Close">×</button><p class="eyebrow">PACK OPENED</p><h2>Your drops</h2><div id="drop-grid" class="drop-grid"></div><button id="continue-btn" class="summon-btn">Continue collecting</button></div></div>
+  <div id="detail-modal" class="modal hidden"><div class="modal-backdrop"></div><div class="modal-box detail-box"><button class="close-modal" aria-label="Close">×</button><div id="detail-content"></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
